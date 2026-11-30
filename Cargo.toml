@@ -147,7 +147,7 @@ codegen-units = 1
 # CLI for each target and attaches archives to a GitHub Release. Regenerate that
 # workflow with `dist generate` after editing this section.
 [workspace.metadata.dist]
-cargo-dist-version = "0.32.0"
+cargo-dist-version = "0.34.0"
 ci = "github"
 # shell/powershell need no infrastructure beyond the GitHub Release the
 # archives already ship to. homebrew publishes a formula to `tap` below, which
