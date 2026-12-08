@@ -41,7 +41,7 @@ these invariants when touching `plan/` or `cli/apply`:
   only command that mutates ROM files. `apply --dry-run` performs nothing.
 - **The execution engine lives in the library.** `plan::executor` holds the
   verified file operations (copy/move/repack/extract/rollback + disk-space
-  check) with no CLI or progress concerns, so other 198x tools (Forge198x) can
+  check) with no CLI or progress concerns, so other 198x tools (Studio198x) can
   drive the same audited primitives. The `apply` CLI calls into it.
 - **Verify-before-delete + fsync.** A move copies, hash-verifies the destination,
   flushes it to disk, and only then removes the source. Cross-device rollback
@@ -103,10 +103,9 @@ release-plz computes the version bump and drafts the CHANGELOG from them:
   of the CHANGELOG entirely (`release-plz.toml`). They are most of the commits
   here and would bury the few a reader is deciding an upgrade on.
 
-The **title** is the part that matters. A squash takes its subject from the pull
-request title once a branch has more than one commit, so it is the only prefix
-release-plz ever sees; `.github/workflows/pr-title.yml` fails a pull request
-without one.
+Work lands through pull requests, rebase-merged, so release-plz sees every
+commit subject: each one needs the prefix, and so does the title;
+`.github/workflows/pr-title.yml` fails a pull request without one.
 
 The generated entry is a draft, not the release notes. Rewrite it on the release
 branch immediately before merging — release-plz regenerates it on every push to
