@@ -12,8 +12,8 @@
 # publish itself and authenticates over crates.io Trusted Publishing — the
 # workflow grants `id-token: write` and no registry token is stored anywhere.
 # The family default is publish = false; see the recorded exception in
-# 198x/decisions/project-skeleton-standard.md, and the rules that publishing
-# brings with it in 198x/decisions/releasing-published-crates.md.
+# the umbrella decision *198x standard project skeleton* (private), and the rules that publishing
+# brings with it in the umbrella decision *how a published crate lands work and describes a release* (private).
 #
 # git_release_enable = false: cargo-dist owns the GitHub Release, not
 # release-plz — release-plz bumps, changelogs, tags, and publishes.
