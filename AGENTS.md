@@ -4,10 +4,10 @@
 
 The binary-asset cataloguing tool for the 198x family — inventory, DAT
 verification, deduplication, and safe reorganisation of ROM/disk/test-suite
-collections. See the umbrella's project context (private; not part of this repository) for umbrella context and
+collections. See the 198x family's shared project context (private; not part of this repository) for family-wide context and
 cross-project rules, [`../AGENTS.md`](../AGENTS.md) for the `cat198x`
 org-container layout, and
-the umbrella's decision *The 198x projects are siblings, not parent and child*
+the 198x family's decision *The 198x projects are siblings, not parent and child*
 (private; not part of this repository) for sibling-project boundaries.
 
 ## What this is
@@ -16,7 +16,7 @@ A single-binary CLI that answers "what ROMs do I have, what am I missing, and
 how do I tidy this safely?" It scans directories, identifies every file by
 content hash, matches against [DAT](https://www.logiqx.com) reference databases,
 and reorganises collections through a reviewable **plan → apply → rollback**
-cycle. It manages the *binary* side of the umbrella's asset library (private; not
+cycle. It manages the *binary* side of the 198x family's asset library (private; not
 part of this repository); the prose reference layer (the project's private reference library, which is never cited by path; cite the published source by name (title, publisher or author, year, page or section)) is a separate concern.
 
 User-facing overview is in [`README.md`](README.md); the data model and on-disk
@@ -25,7 +25,7 @@ layout are in [`SPECIFICATION.md`](SPECIFICATION.md).
 ## Existing-code stance
 
 Read
-the umbrella's decision *Cat198x is an active fifth sibling — the asset-cataloguing tool, rescued from Romshelf*
+the 198x family's decision *Cat198x is an active fifth sibling — the asset-cataloguing tool, rescued from Romshelf*
 (private; not part of this repository)
 before proposing structural change: the binding stance is to improve correctness
 and trust as small tested commits, not reimplement the tool. Preserve the
@@ -72,7 +72,7 @@ Single crate today (a workspace root, so it can split later — see
 
 ## Quality discipline
 
-This crate is on the 198x standard skeleton (the umbrella's decision *198x standard project skeleton*, private; not part of this repository):
+This crate is on the 198x standard skeleton (the 198x family's decision *198x standard project skeleton*, private; not part of this repository):
 toolchain pinned in `rust-toolchain.toml`, `[workspace.lints]` with
 `unsafe_code = "forbid"` and `unwrap_used`/`dbg_macro` denied, the build-time
 `[profile.dev]` levers, and the fmt/clippy/coverage/build CI gates. Before
@@ -110,14 +110,14 @@ commit subject: each one needs the prefix, and so does the title;
 The generated entry is a draft, not the release notes. Rewrite it on the release
 branch immediately before merging — release-plz regenerates it on every push to
 `main`, so an early edit is discarded. The family rule
-is the umbrella's decision *how a published crate lands work and describes a release* (private; not part of this repository),
+is the 198x family's decision *how a published crate lands work and describes a release* (private; not part of this repository),
 which also covers the below-1.0 version-bump trap.
 
 ## Where things live
 
 - [`decisions/`](decisions) — Cat198x-only decisions (rescue scope nuances,
   skeleton adaptations). Cross-project decisions live in
-  the umbrella's decisions (private; not part of this repository); read those in scope before changes that
+  the 198x family's decisions (private; not part of this repository); read those in scope before changes that
   touch more than this crate.
 - `scripts/` — coverage runner + gate. `.github/workflows/` — CI + release.
 - Catalogue database at `~/.cat198x/db.sqlite`. Paths are stored **relative to the
@@ -137,6 +137,6 @@ which also covers the below-1.0 version-bump trap.
   nested sources under the library would read as separate trees.
 - When refactoring `apply`, verify CLI output is unchanged by diffing
   `apply --dry-run --skip-space-check` old against new.
-- It catalogues the umbrella's binary asset library (private); hardware-fact
-  prose is in the project's private reference library, which is never cited by path; cite the published source by name (title, publisher or author, year, page or section), per the umbrella's decision *Shared Hardware Reference Canon*
+- It catalogues the 198x family's binary asset library (private); hardware-fact
+  prose is in the project's private reference library, which is never cited by path; cite the published source by name (title, publisher or author, year, page or section), per the 198x family's decision *Shared Hardware Reference Canon*
   (private; not part of this repository).
