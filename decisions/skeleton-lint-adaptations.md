@@ -6,7 +6,7 @@
 
 ## The decision
 
-Cat198x adopts the [198x standard project skeleton](../../../decisions/project-skeleton-standard.md)
+Cat198x adopts the 198x standard project skeleton (an umbrella decision, private)
 **in full** — including `unsafe_code = "forbid"` and `clippy::unwrap_used =
 "deny"`. It is a rescue of ~24k LoC (Romshelf) that predates those gates, so two
 specific reconciliations were needed where the existing code met the standard's
@@ -98,7 +98,7 @@ FFI a crate can't wrap), that is a real amendment to this record and to the
 
 ## Reference
 
-- The standard this applies: [`../../../decisions/project-skeleton-standard.md`](../../../decisions/project-skeleton-standard.md).
-- The rescue framing: [`../../../decisions/cat198x-asset-tooling.md`](../../../decisions/cat198x-asset-tooling.md).
+- The standard this applies: the umbrella decision *198x standard project skeleton* (private).
+- The rescue framing: the umbrella decision *Cat198x is an active fifth sibling: the asset-cataloguing tool, rescued from Romshelf* (private).
 - Code: `src/plan/executor.rs` (`get_available_space`), `Cargo.toml`
   (`[workspace.lints]`, `fs4`), `clippy.toml`.

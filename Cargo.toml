@@ -104,7 +104,7 @@ tracing-subscriber = { version = "0.3", features = ["env-filter"] }
 # Model Context Protocol server (the `cat198x mcp` adapter). The shared
 # operation surface is exposed over an MCP stdio server so agents drive Cat198x
 # headlessly — the same operations the CLI and UI use. See
-# ../../decisions/agent-native-surface-and-ui.md.
+# decisions/agent-native-surface-and-ui.md in this repository.
 rmcp = { version = "3.5", features = ["server", "macros", "transport-io"] }
 # Async runtime the MCP server needs; only the mcp subcommand drives it.
 tokio = { version = "1", features = ["macros", "rt-multi-thread", "io-std"] }
@@ -112,7 +112,7 @@ tokio = { version = "1", features = ["macros", "rt-multi-thread", "io-std"] }
 [dev-dependencies]
 tempfile = "3"
 
-# --- 198x standard project skeleton (see ../../decisions/project-skeleton-standard.md) ---
+# --- 198x standard project skeleton (see the umbrella decision *198x standard project skeleton* (private)) ---
 # Single-package workspace root: the skeleton's quality gates, profiles, and
 # release config live in workspace tables so this crate matches the rest of the
 # 198x family and can grow into a multi-crate workspace later.
