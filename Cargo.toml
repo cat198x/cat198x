@@ -39,7 +39,7 @@ clap_complete = "4"
 rusqlite = { version = "0.44", features = ["bundled"] }
 
 # XML parsing (streaming for large DAT files)
-quick-xml = "0.42"
+quick-xml = "0.43"
 
 # Hashing
 sha1 = "0.11"
